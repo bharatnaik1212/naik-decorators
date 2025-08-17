@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naik Decorators & Events Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="contact-form.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Favicons for multiple devices -->
+<link rel="icon" type="image/png" sizes="32x32" href="images/NAIK1.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/NAIK1.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/NAIK1.png">
+<link rel="manifest" href="site.webmanifest">
+
+    <script src="https://cdn.emailjs.com/sdk/latest/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const formData = new FormData(form);
+
+            fetch("contact-mail.php", {
+                method: "POST",
+                body: formData
+            })
+                .then((response) => response.text())
+                .then((data) => {
+                    document.getElementById("form-response").innerHTML = "<span style='color:green;font-weight:bold;'>Thank you! Your message has been sent successfully.</span>";
+                    form.reset(); // Reset form fields
+                })
+                .catch((error) => {
+                    document.getElementById("form-response").innerHTML = "<span style='color:red;font-weight:bold;'>Oops! Something went wrong. Please try again later.</span>";
+                });
+        });
+    </script>
+
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav__logo">
+                <h2 data-translate="naikdecorators"> Naik Decorators</h2>
+                <span data-translate="eventmanagement">& Events Management</span>
+            </div>
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item">
+                    <a href="#" class="nav__link active" data-translate="home" data-page="home">Home</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#" class="nav__link"  data-translate="aboutus" data-page="about">About Us</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#" class="nav__link" data-translate="services" data-page="services">Services</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#" class="nav__link" data-translate="gallery" data-page="gallery">Gallery</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#" class="nav__link" data-translate="sound" data-page="blog">Naik Sound</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#" class="nav__link" data-translate="contact" data-page="contact">Contact</a>
+                </li>
+                <button id="langToggle" class="lang-btn">मराठी</button>
+
+            </ul>
+            <!--  <dotlottie-wc
+  src="https://lottie.host/73feebb2-b493-4cf4-8b68-1aa1d7f41fcb/VZGrBQ2gGr.lottie"
+  style="width: 200px;height: 70px"
+  speed="1"
+  autoplay
+  loop
+></dotlottie-wc>  -->
+
+            <!--  <dotlottie-wc
+  src="https://lottie.host/53f23030-503e-4d25-9ca0-5ea673784e73/VVPah4Y8Lm.lottie"
+  style="width: 200px;height: 70px"
+  speed="1"
+  autoplay
+  loop
+></dotlottie-wc>  -->
+
+            <dotlottie-wc src="https://lottie.host/505721a4-3bb0-409e-8f90-334e6399cc46/pDLBPqMBHn.lottie"
+                style="width: 110px;height: 65px" speed="1" autoplay loop></dotlottie-wc>
+
+            <!--             <button class="btn btn--primary nav__cta" data-page="contact">Book A Discovery Call</button>
+ -->
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Content Container -->
+    <main class="page-content">
+
+        <!-- HOME PAGE -->
+        <div class="page active" id="home-page">
+            <!-- Hero Section -->
+            <section class="hero">
+    <!-- Video for mobile -->
+    <video class="hero__video" autoplay muted loop playsinline>
+        <source src="Videos/soundvideo2.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    
+    <!-- Slider for desktop -->
+    <div class="hero__slider">
+        
+        <div class="slide active" style="background-image: url('images/soundslide3.png');">
+            <div class="slide-content-first">
+                <h1>Drop the Beat, Raise the Energy</h1>
+                <p>High-voltage music, seamless transitions, and non-stop grooves to keep the dance floor alive till the very last song.</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('images/decosldie2.png');">
+            <div class="slide-content-second">
+                <h2>From Milestones to Mega Shows – We Make It Happen</h2>
+                <p>Be it a Wedding, Birthday, Anniversary, grand opening, or public rally, <br>we turn every event into an experience worth remembering.</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('images/logoslide2.png');">
+            <div class="slide-content">
+            </div>
+        </div>
+    </div>
+</section>
+            <!-- Stats Section -->
+            <section class="stats">
+                <div class="container">
+                    <div class="stats__grid">
+                        <div class="stat">
+                            <div class="stat__number">500+</div>
+                            <div class="stat__label" data-translate="happyclients">Happy Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__number">₹10L+</div>
+                            <div class="stat__label" data-translate="peryearvalue">Per year events value</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__number">1000+</div>
+                            <div class="stat__label" data-translate="eventcombined">Events Completed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__number">5+</div>
+                            <div class="stat__label" data-translate="yearexp">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="services">
+                <div class="container">
+                    <div class="section__header">
+                        <h2 class="section__title" data-translate="whatwedoatnaikdeco">What we do at Naik Decorators</h2>
+                    </div>
+                    <div class="services__grid">
+                        <div class="service__card">
+                            <div class="service__icon"><dotlottie-wc src="https://lottie.host/e8528732-54fb-4330-bc38-98bf883b1482/R4bWltu0lX.lottie" style="width: 120px;height: 120px" speed="1" autoplay loop></dotlottie-wc></div>
+                            <h3 class="service__title" data-translate="weddingdecoration">Wedding Decoration</h3>
+                            <p class="service__description" data-translate="weddingdecorationdesc">Create magical wedding experiences with our comprehensive
+                                decoration services. From mandap to reception, we handle every detail.</p>
+                        </div>
+                        <div class="service__card">
+                            <div class="service__icon"> <dotlottie-wc
+                                    src="https://lottie.host/09a00eb3-ed89-4cb2-9b33-83c278780581/CL2YweqnLc.lottie"
+                                    style="width: 120px;height: 120px" speed="1" autoplay loop></dotlottie-wc></div>
+                            <h3 class="service__title" data-translate="corporateevent">Corporate Events</h3>
+                            <p class="service__description" data-translate="corporateeventdesc">Professional corporate event management for conferences,
+                                launches, and business celebrations that impress.</p>
+                        </div>
+                        <div class="service__card">
+                            <div class="service__icon"><dotlottie-wc
+                                    src="https://lottie.host/02580603-2df7-4913-a7bf-2fad99d57e1a/aOx7kMFO8N.lottie"
+                                    style="width: 120px;height: 120px" speed="1" autoplay loop></dotlottie-wc></div>
+                            <h3 class="service__title"  data-translate="birthdayparties">Birthday Parties</h3>
+                            <p class="service__description"  data-translate="birthdaypartiesdesc">Themed birthday celebrations that create lasting memories.
+                                Custom decorations for all ages and preferences.</p>
+                        </div>
+                        <div class="service__card">
+                            <div class="service__icon"><dotlottie-wc
+                                    src="https://lottie.host/1e029300-c7f0-4a78-b0aa-01b1ccd9af36/bw0sM2avzU.lottie"
+                                    style="width: 120px;height: 120px" speed="2" autoplay loop></dotlottie-wc></div>
+                            <h3 class="service__title" data-translate="anniversarycelebration">Anniversary Celebrations</h3>
+                            <p class="service__description" data-translate="anniversarycelebrationdesc">Romantic and elegant anniversary setups with personalized
+                                touches that celebrate your love story.</p>
+                        </div>
+                        <div class="service__card">
+                            <div class="service__icon"><dotlottie-wc
+                                    src="https://lottie.host/2709c640-52ee-4ddb-8489-394e489e717a/YTYvBzugF3.lottie"
+                                    style="width: 120px;height: 120px" speed="1" autoplay loop></dotlottie-wc></div>
+                            <h3 class="service__title" data-translate="stagedecoration">Stage Decoration</h3>
+                            <p class="service__description" data-translate="stagedecorationdesc">Professional stage setups for cultural events, performances,
+                                and special occasions with complete coordination.</p>
+                        </div>
+                        <div class="service__card">
+                            <div class="service__icon"><dotlottie-wc
+                                    src="https://lottie.host/be660e20-1019-46a3-88da-3165c7fe5c13/KzAAqnIEoH.lottie"
+                                    style="width: 120px;height: 120px" speed="1" autoplay loop></dotlottie-wc></div>
+                            <h3 class="service__title" data-translate="djcelebrations">DJ Celebrations</h3>
+                            <p class="service__description" data-translate="djcelebrationsdesc">Get the party pumping with energetic DJ beats, dazzling
+                                lights, and unforgettable dance floor moments for all your events.</p>
+                        </div>
+                        <div class="service__card">
+                            <div class="service__icon">
+                               <dotlottie-wc src="https://lottie.host/a3cb15cc-9442-466f-b5cc-cb3aa22c0c66/5d1AzubvXv.lottie" style="width: 120px;height: 120px" speed="1" autoplay loop></dotlottie-wc>
+                            </div>
+                            <h3 class="service__title" data-translate="namingceremony">Naming Ceremony</h3>
+                            <p class="service__description" data-translate="namingceremonydesc">
+                                Celebrate your little one’s arrival with elegant décor, traditional rituals, and a warm,
+                                welcoming atmosphere for family and friends.
+                            </p>
+                        </div>
+
+                        <div class="service__card">
+                            <div class="service__icon">
+                                <dotlottie-wc src="https://lottie.host/bae7f65b-f9aa-4b58-8d1c-4a3b1f29955d/b63RD4zuSD.lottie" style="width: 150px;height: 120px" speed="1" autoplay loop></dotlottie-wc>
+                            </div>
+                            <h3 class="service__title" data-translate="openingceremony">Opening Ceremony</h3>
+                            <p class="service__description" data-translate="openingceremonydesc">
+                                Mark the start of your new venture with grand floral arrangements, ribbon-cutting
+                                setups, and festive décor to impress every guest.
+                            </p>
+                        </div>
+
+                        <div class="service__card">
+                            <div class="service__icon">
+                            <dotlottie-wc src="https://lottie.host/b13464e0-0709-4b08-b0b5-456c605ec3da/sJP5Mllfs2.lottie" style="width: 120px;height: 120px"  speed="1"  autoplay  loop></dotlottie-wc>                            </div>
+                            <h3 class="service__title" data-translate="babyshower">Baby Shower</h3>
+                            <p class="service__description" data-translate="babyshowerdesc">
+                                Create a joyful celebration for the mom-to-be with themed decorations, playful setups,
+                                and heartfelt moments to cherish forever.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <div class="section__header">
+                        <h2 class="section__title" data-translate="exclusivefeatures">Exclusive features that help you celebrate more</h2>
+                    </div>
+
+                    <div class="feature__block feature__block--left">
+                        <div class="feature__content">
+                            <h3 class="feature__title" data-translate="beautifuldecor">Beautiful Décor That Makes Every Celebration Bigger and Better</h3>
+                            <p class="feature__description" data-translate="elevateevery">Elevate every celebration with stunning decorations, seamless event management, and smooth vendor coordination. Our all-in-one approach lets you upsell 30% more services during planning—without juggling multiple vendors.</p>
+                            <ul class="feature__highlights">
+                                <li data-translate="elevateevery1"><i class="fas fa-check"></i> Complete, customizable decoration packages</li>
+                                <li data-translate="elevateevery2"><i class="fas fa-check"></i> Effortless vendor coordination</li>
+                                <li data-translate="elevateevery3"><i class="fas fa-check"></i> Real-time event updates at your fingertips</li>
+                                <li data-translate="elevateevery4"><i class="fas fa-check"></i> Automated setup & flawless execution</li>
+                                <li data-translate="elevateevery5"><i class="fas fa-check"></i> Smart client reminders to keep everything on track</li>
+                            </ul>
+                        </div>
+                        <div class="feature__visual">
+                            <div class="feature__placeholder responsive-lottie">
+                                <dotlottie-wc
+                                    src="https://lottie.host/33a993af-e7af-4859-bff7-8ce0126d4b61/MqiI9Hezio.lottie"
+                                    style="width: 600px;height: 900px" speed="1" autoplay loop></dotlottie-wc>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature__block feature__block--right">
+                        <div class="feature__visual">
+                            <div class="feature__placeholder responsive-lottie">
+                                <dotlottie-wc
+                                    src="https://lottie.host/994cc74f-efc9-4e56-85a7-f7a1c2040d01/UVNJJVzdrC.lottie"
+                                    style="width: 400px;height: 400px" speed="1" autoplay loop></dotlottie-wc>
+                            </div>
+                        </div>
+                        <div class="feature__content">
+                            <h3 class="feature__title" data-translate="launchevent">Launch events that celebrate while you relax</h3>
+                            <p class="feature__description" data-translate="ourevent">Our event management system allows you to effortlessly plan,
+                                manage and execute celebrations. Our platform offers a range of features to enhance your
+                                celebration experience, including:</p>
+                            <ul class="feature__highlights">
+                                <li data-translate="ourevent1"><i class="fas fa-check" ></i> User-friendly event planning with step-by-step guidance</li>
+                                <li data-translate="ourevent2"><i class="fas fa-check"></i> Fully customizable decoration themes and setups</li>
+                                <li data-translate="ourevent3"><i class="fas fa-check"></i> Engaging guest coordination</li>
+                                <li data-translate="ourevent4"><i class="fas fa-check"></i> Automated vendor management</li>
+                                <li data-translate="ourevent5"><i class="fas fa-check"></i> Analytics to track event success</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feature__block feature__block--left">
+                        <div class="feature__content">
+                            <h3 class="feature__title" data-translate="buildcelebration">Build celebration authority with premium branding</h3>
+                            <p class="feature__description" data-translate="Establishevents">Establish your events with premium decoration services that reflect your unique style and create Instagram-worthy celebrations that guests will remember forever.</p>
+                            <ul class="feature__highlights">
+                                <li data-translate="Establishevents1"><i class="fas fa-check"></i> Establish strong event identity with custom-themed decorations</li>
+                                <li data-translate="Establishevents2"><i class="fas fa-check"></i> Fully customizable decoration designs to match your vision</li>
+                                <li data-translate="Establishevents3"><i class="fas fa-check"></i> Reach wider audiences with shareable, photogenic setups </li>
+                                <li data-translate="Establishevents4"><i class="fas fa-check"></i> Professional photography coordination</li> 
+                                                       </ul>
+                        </div>
+                        <div class="feature__visual">
+                            <div class="feature__placeholder responsive-lottie">
+                                <dotlottie-wc
+                                    src="https://lottie.host/1378f7a9-edee-479b-8e3f-12a936ddd803/fJbyCoE8Mw.lottie"
+                                    style="width: 300px;height: 300px" speed="1" autoplay loop></dotlottie-wc>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+<section class="creators">
+    <div class="container">
+        <div class="section__header">
+            <h3 class="section__title1" data-translate="memorableDecorations">Memorable Decorations Loved by Clients💕</h3>
+        </div>                                                     
+
+        <div class="creators__slider">
+            <div class="creators__single-image active">
+                <div class="creator__image"><img src="images/WeddingImage/Wedding49.jpeg" alt="Decoration"></div>
+            </div>
+            <div class="creators__single-image">
+                <div class="creator__image"><img src="images/BirthdayImage/Birthday43.jpeg" alt="Decoration"></div>
+            </div>
+            <div class="creators__single-image">
+                <div class="creator__image"><img src="images/NamingCeremony/namingceremony2.jpeg" alt="Client 2"></div>
+            </div>
+            <div class="creators__single-image">
+                <div class="creator__image"><img src="images/BabyShower/Babyshower8.jpeg" alt="Client 2"></div>
+            </div>
+            <div class="creators__single-image">
+                <div class="creator__image"><img src="images/OpeningCeremony/Opening6.jpeg" alt="Client 2"></div>
+            </div>
+             <div class="creators__single-image">
+                <div class="creator__image"><img src="images/GanapatiImage/Ganapati39.jpeg" alt="Client 2"></div>
+            </div>
+            <div class="creators__single-image">
+                <div class="creator__image"><img src="images/EntryDecoration/Entry7.jpeg" alt="Client 2"></div>
+            </div>
+             <div class="creators__single-image">
+                <div class="creator__image"><img src="images/HaldiDecoration/Haldi3.jpeg" alt="Client 2"></div>
+            </div>
+            <!-- Add the rest of your images the same way -->
+        </div>
+    </div>
+</section>
+
+
+            <!-- Why Choose Us Section -->
+            <section class="benefits">
+                <div class="container">
+                    <div class="section__header">
+                        <h2 class="section__title" data-translate="whyclients">Why clients ❤️ Naik Decorators</h2>
+                    </div>
+                    <div class="benefits__grid">
+                        <div class="benefit__card">
+                            <div class="benefit__icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h3 class="benefit__title" data-translate="savemoney">Save Money and Time</h3>
+                            <p class="benefit__description" data-translate="saygoodbye">Say goodbye to the hassle of coordinating multiple vendors
+                                for your events. Our platform can help you reduce your planning expenses by up to 60%.
+                            </p>
+                        </div>
+                        <div class="benefit__card">
+                            <div class="benefit__icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="benefit__title" data-translate="boostyour">Boost Your Celebrations</h3>
+                            <p class="benefit__description" data-translate="ourdecoration">Our decoration services are designed to help you create more
+                                memorable and budget-friendly events, leading to a 30% increase in guest satisfaction
+                                on average.</p>
+                        </div>
+                        <div class="benefit__card">
+                            <div class="benefit__icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="benefit__title" data-translate="qualityassurance">Quality Assurance</h3>
+                            <p class="benefit__description" data-translate="ourquality">Our quality assurance ensures that all decoration materials
+                                and setups meet premium standards, ensuring your events remain perfect and protected.
+                            </p>
+                        </div>
+                        <div class="benefit__card">
+                            <div class="benefit__icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <h3 class="benefit__title" data-translate="premiummaterial">Premium Materials</h3>
+                            <p class="benefit__description" data-translate="ourpremium">Our premium decoration materials use state-of-the-art
+                                quality to ensure that all your event decorations remain stunning and durable throughout
+                                the celebration.</p>
+                        </div>
+                        <div class="benefit__card">
+                            <div class="benefit__icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="benefit__title" data-translate="dedicatedevent">Dedicated Event Manager</h3>
+                            <p class="benefit__description" data-translate="weprovide">We provide a dedicated event coordinator tailored to your
+                                needs, to support you every step of the way, from planning your events to executing your
+                                celebrations.</p>
+                        </div>
+                        <div class="benefit__card">
+                            <div class="benefit__icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3 class="benefit__title" data-translate="onspotsupport">On-Spot Support</h3>
+                            <p class="benefit__description" data-translate="oursupportteam">Our support team is knowledgeable along with 5+ experience and 
+                                dedicated to ensure that you have access for the help you need whenever you will feel lack of arrangements.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div class="page" id="about-page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 data-translate="aboutnaikdeco">About Naik Decorators</h1>
+                    <p  data-translate="excellenceinevent">Excellence in Event Decoration & Management Since 2020</p>
+                </div>
+            </section>
+
+            <section class="about-story">
+                <div class="container">
+                    <div class="about__content">
+                        <div class="about__visual">
+                            <div class="about__placeholder">
+                                <img src="images/vishalnaik.png" alt="Vishal Naik">
+                            </div>
+                        </div>
+                        <div class="about__text">
+                            <h2 data-translate="ourstory">Our Story</h2>
+                            <p data-translate="foundedin2020">Founded in 2020 by Vishal Naik, Naik Decorators & Events Management began with a simple
+                                vision: to
+                                create memorable moments that last a lifetime. We specialize in transforming ordinary
+                                spaces into extraordinary experiences through premium decoration and comprehensive event
+                                management services.</p>
+                            <p data-translate="soundsystemlaunch">In 2023, we expanded our services with the launch of our professional DJ Sound System,
+                                offering
+                                high-quality audio solutions for all types of events.</p>
+                            <p data-translate="todaywehave">Today, we have successfully executed over 1000+ events and earned the trust of 500+
+                                clients across Nipani and beyond. Our journey from a small decoration service to a
+                                comprehensive event management company reflects our commitment to excellence and
+                                innovation.</p>
+
+                            <div class="mission-vision">
+                                <div class="mission">
+                                    <h3 data-translate="mission">Our Mission</h3>
+                                    <p data-translate="missiondesc">To transform every celebration into an unforgettable experience through creative
+                                        design, meticulous planning, and flawless execution while building lasting
+                                        relationships with our clients.</p>
+                                </div>
+                                <div class="vision">
+                                    <h3 data-translate="vision">Our Vision</h3>
+                                    <p data-translate="visiondesc">To be the leading event decoration company recognized for innovation, quality,
+                                        and exceptional client satisfaction, setting new standards in the industry.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <section class="team">
+                <div class="container">
+                    <div class="section__header">
+                        <h2 class="section__title" data-translate="meetourteam">Meet Our Expert Team</h2>
+                        <p class="section__subtitle" data-translate="meetourteamdesc">The passionate professionals behind your perfect events</p>
+                    </div>
+                    <div class="team__grid">
+                        <div class="team__member">
+                             <div class="member__avatar">
+                                <img src="images/Team/vishal.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="vishalnaik">Vishal Naik</h4>
+                                <h5 class="member__role" data-translate="vishalnaik1">Founder & Creative Director</h5>
+                                <p class="member__experience" data-translate="vishalnaik2">5+ Years Experience</p>
+                                <p class="member__specialization" data-translate="vishalnaik3">Wedding Planning & Design Innovation</p>
+                            </div>
+                        </div>
+                        <div class="team__member">
+                           <div class="member__avatar">
+                                <img src="images/Team/tushar.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="tusharkambale">Tushar Kambale</h4>
+                                <h5 class="member__role" data-translate="tusharkambale1">Manager</h5>
+                                <p class="member__experience" data-translate="tusharkambale2">2+ Years Experience</p>
+                                <p class="member__specialization" data-translate="tusharkambale3">Expert in Decoration & Event Planning</p>
+                            </div>
+                        </div>
+                        <div class="team__member">
+                           <div class="member__avatar">
+                                <img src="images/Team/pranav.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="pranav">Pranav Hiremath</h4>
+                                <h5 class="member__role" data-translate="pranav1">Dj Operator</h5>
+                                <p class="member__experience" data-translate="pranav2">3+ Years Experience</p>
+                                <p class="member__specialization" data-translate="pranav3">Operating Sound System and Club Events</p>
+                            </div>
+                        </div>
+                        <div class="team__member">
+                           <div class="member__avatar">
+                                <img src="images/Team/parth.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="parthpatil">Parth Patil</h4>
+                                <h5 class="member__role" data-translate="parthpatil1">Photography & Editing</h5>
+                                <p class="member__experience" data-translate="parthpatil2">2+ Years Experience</p>
+                                <p class="member__specialization" data-translate="parthpatil3">Client Relations & Cinematic Photography, Editing</p>
+                            </div>
+                        </div>
+                        
+                        <div class="team__member">
+                           <div class="member__avatar">
+                                <img src="images/Team/paras.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="parasnaik">Paras Naik</h4>
+                                <h5 class="member__role" data-translate="parasnaik1">Support Staff</h5>
+                                <p class="member__experience" data-translate="parasnaik2">2+ Years Experience</p>
+                                <p class="member__specialization" data-translate="parasnaik3">Expert in Decoration & Event Planning</p>
+                            </div>
+                        </div>
+                        <div class="team__member">
+                            <div class="member__avatar">
+                                <img src="images/Team/rohit.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="rohitkilledar">Rohit Killedar</h4>
+                                <h5 class="member__role" data-translate="rohitkilledar1">Support Staff</h5>
+                                <p class="member__experience" data-translate="rohitkilledar2">3+ Years Experience</p>
+                                <p class="member__specialization" data-translate="rohitkilledar3">Expert in Decoration & Event Planning</p>
+                            </div>
+                        </div>
+                        <div class="team__member">
+                            <div class="member__avatar">
+                                <img src="images/Team/shekhar.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="shekharnaik">Shekhar Naik</h4>
+                                <h5 class="member__role" data-translate="shekharnaik1">Support Staff</h5>
+                                <p class="member__experience" data-translate="shekharnaik2">2+ Years Experience</p>
+                                <p class="member__specialization" data-translate="shekharnaik3">Expert in Decoration & Event Planning</p>
+                            </div>
+                        </div>
+                        <div class="team__member">
+                            <div class="member__avatar">
+                                <img src="images/Team/prashant.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="prashantnaik">Prashant Naik</h4>
+                                <h5 class="member__role" data-translate="prashantnaik1">Support Staff</h5>
+                                <p class="member__experience" data-translate="prashantnaik2">2+ Years Experience</p>
+                                <p class="member__specialization" data-translate="prashantnaik3">Expert in Decoration & Event Planning</p>
+                            </div>
+                        </div>
+                        <div class="team__member">
+                            <div class="member__avatar">
+                                <img src="images/Team/prem.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="premkambale">Prem Kambale</h4>
+                                <h5 class="member__role" data-translate="premkambale1">Support Staff</h5>
+                                <p class="member__experience" data-translate="premkambale2">2+ Years Experience</p>
+                                <p class="member__specialization" data-translate="premkambale3">Expert in Decoration & Event Planning</p>
+                            </div>
+                        </div>
+
+                        <div class="team__member">
+                            <div class="member__avatar">
+                                <img src="images/Team/santosh.jpeg" alt="Member Avatar">
+                            </div>
+                            <div class="member__info">
+                                <h4 data-translate="santoshadav"> Santosh Adav</h4>
+                                <h5 class="member__role" data-translate="santoshadav1">Transport Service</h5>
+                                <p class="member__experience" data-translate="santoshadav2">Transport the Materials & Sound System</p>
+                                <p class="member__specialization" data-translate="santoshadav3">Client Relations & Transport Material From Vehicle</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SERVICES PAGE -->
+        <div class="page" id="services-page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 data-translate="ourservices">Our Services</h1>
+                    <p data-translate="ourservicesdesc">Complete Event Solutions for Every Occasion</p>
+                </div>
+            </section>
+
+            <section class="services-detailed">
+                <div class="container">
+                    <div class="services__showcase">
+                        <div class="service__detailed">
+                            <div class="service__visual">
+                                <img src="images/wedding1.jpg" alt="Wedding Decoration">
+                            </div>
+                            <div class="service__content">
+                                <h3 data-translate="weddingdecorationservice">Wedding Decoration</h3>
+                                <p data-translate="weddingdecorationservice1">Create magical wedding experiences with our comprehensive decoration services
+                                    including mandap design, stage decoration, floral arrangements, and complete venue
+                                    transformation.</p>
+                                <ul class="service__features">
+                                    <li data-translate="weddingdecorationservice2"><i class="fas fa-check"></i> Traditional & Modern Mandap Designs</li>
+                                    <li data-translate="weddingdecorationservice3"><i class="fas fa-check"></i> Bridal Stage & Backdrop Creation</li>
+                                    <li data-translate="weddingdecorationservice4"><i class="fas fa-check"></i> Premium Floral Arrangements</li>
+                                    <li data-translate="weddingdecorationservice5"><i class="fas fa-check"></i> Reception Hall Decoration</li>
+                                    <li data-translate="weddingdecorationservice6"><i class="fas fa-check"></i> Lighting & Sound Coordination</li>
+                                </ul>
+                                <a href="#" class="nav__link btn-price" data-page="contact" data-translate="conatactbutton">  Contact Us to Know the Price</a> 
+                            </div>
+                        </div>
+
+                        <div class="service__detailed service__detailed--reverse">
+                            <div class="service__content">
+                                <h3 data-translate="corporateeventservice">Corporate Events</h3>
+                                <p data-translate="corporateeventservicedesc">Professional corporate event management for conferences, product launches, seminars,
+                                    and business celebrations that leave lasting impressions on your stakeholders.</p>
+                                <ul class="service__features">
+                                    <li data-translate="corporateeventservice1"><i class="fas fa-check"></i> Conference & Seminar Setup</li>
+                                    <li data-translate="corporateeventservice2"><i class="fas fa-check"></i> Product Launch Events</li>
+                                    <li data-translate="corporateeventservice3"><i class="fas fa-check"></i> Team Building Activities</li>
+                                    <li data-translate="corporateeventservice4"><i class="fas fa-check"></i> Annual Corporate Parties</li>
+                                    <li data-translate="corporateeventservice5"><i class="fas fa-check"></i> Awards & Recognition Ceremonies</li>
+                                </ul>
+                                
+                                <a href="#" class="nav__link btn-price" data-page="contact" data-translate="conatactbutton">  Contact Us to Know the Price</a> 
+
+                            </div>
+                            <div class="service__visual">
+                                <img src="images/corporate.png" alt="Wedding Decoration">
+                            </div>
+                        </div>
+
+                        <div class="service__detailed">
+                            <div class="service__visual">
+                                <img src="images/birthday.png" alt="Wedding Decoration"
+                                    style="width: 400px; height: 400px; object-fit: cover; border-radius: 10px;">
+                            </div>
+                            <div class="service__content">
+                                <h3 data-translate="birthdayparty">Birthday Parties</h3>
+                                <p data-translate="birthdaypartydesc">Themed birthday party decorations and complete party management for all ages with
+                                    creative setups that make every birthday celebration extraordinary and memorable.
+                                </p>
+                                <ul class="service__features">
+                                    <li data-translate="birthdayparty1"><i class="fas fa-check"></i> Custom Theme Decorations</li>
+                                    <li data-translate="birthdayparty2"><i class="fas fa-check"></i> Balloon Art & Arrangements</li>
+                                    <li data-translate="birthdayparty3"><i class="fas fa-check"></i> Birthday Cake Setup & Display</li>
+                                    <li data-translate="birthdayparty4"><i class="fas fa-check"></i> Entertainment Coordination</li>
+                                    <li data-translate="birthdayparty5"><i class="fas fa-check"></i> Photography & Memory Creation</li>
+                                </ul>
+                                <a href="#" class="nav__link btn-price" data-page="contact" data-translate="conatactbutton">  Contact Us to Know the Price</a> 
+                            </div>
+                        </div>
+
+                        <div class="service__detailed">
+                            <div class="service__visual">
+                                <img src="images/naiksound2.jpeg" alt="Wedding Decoration">
+                            </div>
+                            <div class="service__content">
+                                <h3 data-translate="djsoundsystem">DJ Sound System </h3>
+                                <p data-translate="djsoundsystemdesc">Naik Decorators offers DJ celebration setups for every event – from weddings and
+                                    birthdays to grand festive processions. Powered by professional sound, lighting, and
+                                    hosting – we create unforgettable musical experiences for every occasion.</p>
+
+                                <ul class="service__features">
+                                    <!-- Wedding & Haldi -->
+                                    <li data-translate="djsoundsystem1"><i class="fas fa-check"></i> Haldi Ceremony Beats with Professional Sound System
+                                    </li>
+                                    <li data-translate="djsoundsystem2"><i class="fas fa-check"></i> Wedding DJ with Entry, Varmala & Reception Tracks
+                                    </li>
+
+                                    <!-- Birthday & Anniversary -->
+                                    <li data-translate="djsoundsystem3"><i class="fas fa-check"></i> Birthday DJ Themes for All Age Groups</li>
+                                    <li data-translate="djsoundsystem4"><i class="fas fa-check"></i> Romantic DJ Setup for Anniversary Celebrations</li>
+
+                                    <!-- Festivals -->
+                                    <li data-translate="djsoundsystem5"><i class="fas fa-check"></i> Ganesh Chaturthi Procession Sound & Light Setup
+                                    </li>
+                                    <li data-translate="djsoundsystem6"><i class="fas fa-check"></i> Dussehra/Dandiya DJ Night with Folk & Bollywood Mixes</li>
+                                    <li data-translate="djsoundsystem7"><i class="fas fa-check"></i> Chhatrapati Shivaji Maharaj Jayanti with Patriotic
+                                        DJ Beats & DJ Rally Setup</li>
+                                    <li data-translate="djsoundsystem8"><i class="fas fa-check"></i> Dr. Babasaheb Ambedkar Jayanti DJ Rally Setup</li>
+
+                                    <!-- Common Features -->
+                                    <li data-translate="djsoundsystem9"><i class="fas fa-check"></i> LED Lights, Fog, Confetti, and Laser Effects</li>
+                                    <li data-translate="djsoundsystem10"><i class="fas fa-check"></i> Custom Playlist Curation</li>
+                                    <li data-translate="djsoundsystem11"><i class="fas fa-check"></i> On-site DJ, Host & Dance Floor Management</li>
+                                </ul>
+
+                            <a href="#" class="nav__link btn-price" data-page="contact" data-translate="conatactbutton">  Contact Us to Know the Price</a> 
+                        </div>
+                        </div>
+
+                        <div class="service__detailed">
+                            <div class="service__visual">
+                                <img src="images/allfunction.png" alt="Wedding Decoration">
+                            </div>
+                            <div class="service__content">
+                                <h3 data-translate="allfunctiondeco">All Function Decoration</h3>
+                                <p data-translate="allfunctiondecodesc">Comprehensive decoration services tailored for weddings, haldi, birthdays,
+                                    anniversaries, and cultural festivals. We blend tradition with modern aesthetics to
+                                    create visually stunning and memorable environments for every celebration.</p>
+                                <ul class="service__features">
+                                    <li data-translate="allfunctiondeco1"><i class="fas fa-check"></i> Wedding & Haldi Floral Decorations</li>
+                                    <li data-translate="allfunctiondeco2"><i class="fas fa-check"></i> Birthday & Anniversary Themed Setups</li>
+                                    <li data-translate="allfunctiondeco3"><i class="fas fa-check"></i> Ganesh Chaturthi & Navratri Mandap Decor</li>
+                                    <li data-translate="allfunctiondeco4"><i class="fas fa-check"></i> Chhatrapati Shivaji Maharaj Jayanti & Ambedkar Jayanti Stage Setup</li>
+                                    <li data-translate="allfunctiondeco5"><i class="fas fa-check"></i> LED, Drapes, Balloons, and Flower Arrangements</li>
+                                    <li data-translate="allfunctiondeco6"><i class="fas fa-check"></i> All Type of decorations are Available</li>
+
+                                </ul>
+                                  <a href="#" class="nav__link btn-price" data-page="contact" data-translate="conatactbutton">  Contact Us to Know the Price</a> 
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="process" style="padding: var(--space-5) 0; background: var(--color-bg-light); width: 100%;">
+                <div class="container">
+                    <div class="section__header">
+                        <h3 class="section__title" data-translate="process">Our 3-Step Process</h3>
+                        <p class="section__subtitle" data-translate="processdesc">How we bring your vision to life</p>
+                    </div>
+                    <div class="process__steps">
+                        <div class="process__step">
+                            <div class="step__number">01</div>
+                            <h4 data-translate="process1">Discovery Call</h4>
+                            <p data-translate="process1desc">We discuss your vision, requirements, budget, and timeline to understand your perfect
+                                event celebration needs.</p>
+                        </div>
+                        <dotlottie-wc src="https://lottie.host/b76327b6-54fc-4c5b-9725-059fec9f5d99/6CrfSnc8us.lottie"
+                            style="width: 80px;height: 50px" speed="2" autoplay loop></dotlottie-wc>
+
+                        <div class="process__step">
+                            <div class="step__number">02</div>
+                            <h4 data-translate="process2">Setup & Execution</h4>
+                            <p data-translate="process2desc">Professional execution of all decoration and event management with meticulous attention
+                                to every detail and timeline.</p>
+                        </div>
+                        <dotlottie-wc src="https://lottie.host/b76327b6-54fc-4c5b-9725-059fec9f5d99/6CrfSnc8us.lottie"
+                            style="width: 80px;height: 50px" speed="2" autoplay loop></dotlottie-wc>
+
+                        <div class="process__step">
+                            <div class="step__number">03</div>
+                            <h4 data-translate="process3">Event Day Support</h4>
+                            <p data-translate="process3desc">Dedicated on-site coordination and support throughout your entire event to ensure
+                                everything runs smoothly and perfectly.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- GALLERY PAGE -->
+        <div class="page" id="gallery-page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 data-translate="ourportpolio">Our Portfolio</h1>
+                    <p data-translate="ourportpoliodesc">Beautiful moments we've created for our clients</p>
+                </div>
+            </section>
+
+            <section class="gallery">
+                <div class="container">
+                    <div class="gallery__filters">
+                        <button class="filter__btn active" data-filter="all" data-translate="btnallproject">All Projects</button>
+                        <button class="filter__btn" data-filter="weddings" data-translate="btnwedding">Weddings</button>
+                        <button class="filter__btn" data-filter="birthday" data-translate="btnbirthday">Birthdays</button>
+                        <button class="filter__btn" data-filter="naming" data-translate="btnnaming">Naming Ceremony</button>
+                        <button class="filter__btn" data-filter="babyshower" data-translate="btnbabyshower">Baby Shower</button>
+                        <button class="filter__btn" data-filter="haldi" data-translate="btnhaldi">Haldi </button>
+                        <button class="filter__btn" data-filter="ganapati" data-translate="btnganapati">Ganapati Decoration</button>
+                        <button class="filter__btn" data-filter="others" data-translate="btnother">Others</button>
+                       
+                    </div>
+                    <div class="gallery__grid">
+                    <!---=========Wedding Images=================-->
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding1.jpeg" alt="Wedding Decoration"></div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding2.jpeg" alt="Wedding Decoration"></div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding3.jpeg" alt="Wedding Decoration"></div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding4.jpeg" alt="Wedding Decoration"></div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding5.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding6.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding7.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding8.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding19.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding10.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding11.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding12.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding13.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding14.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding15.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding16.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding17.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding18.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding20.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding21.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding22.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding23.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding24.jpeg" alt="Wedding Decoration"> </div> </div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding25.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding26.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding27.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding28.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding29.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding31.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding32.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding33.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding34.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding35.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding36.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding37.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding38.jpeg" alt="Wedding Decoration"> </div></div>
+                         <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding39.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding40.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding41.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding42.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding43.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding44.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding45.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding46.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding47.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding48.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding49.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding50.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding51.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding52.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding53.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding58.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding56.jpeg" alt="Wedding Decoration"> </div></div>
+                        <div class="gallery__item" data-category="weddings"><div class="gallery__placeholder"><img src="images/WeddingImage/Wedding57.jpeg" alt="Wedding Decoration"> </div></div>
+                        
+                        <!---============================ Birthday Decoration =========================================-->
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday5.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday6.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday9.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday10.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday11.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday12.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday28.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday30.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday31.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday32.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday35.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday36.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday38.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday43.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday49.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday56.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday58.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday60.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday64.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday67.jpeg" alt="Birthday Decoration"> </div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery__placeholder"><img src="images/BirthdayImage/Birthday68.jpeg" alt="Birthday Decoration"> </div></div>
+
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday1.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday2.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday3.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday4.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday7.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday13.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday14.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday15.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday16.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday17.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday18.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday19.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday20.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday21.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday22.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday23.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday24.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday25.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday26.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday27.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday29.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday33.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday34.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday37.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday39.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday40.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday41.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday42.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday44.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday45.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday46.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday47.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday48.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday50.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday51.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday52.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday53.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday54.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday55.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday57.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday59.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday61.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday62.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday63.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday65.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday66.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="birthday"><div class="gallery-img-vertical"><img src="images/BirthdayImage/Birthday70.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+
+                        <!---============================ Naming Ceremony Decoration =========================================-->
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony1.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony2.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony3.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony4.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony5.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony6.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony7.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony8.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony9.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony10.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony11.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony12.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony13.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony14.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony15.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony16.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony17.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony18.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony19.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony20.jpeg" alt="Birthday Decoration"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery__placeholder"><img src="images/NamingCeremony/namingceremony21.jpeg" alt="Birthday Decoration"></div></div>
+
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony22.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony23.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony24.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony26.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony27.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony28.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony29.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony30.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="naming"><div class="gallery-img-vertical"><img src="images/NamingCeremony/namingceremony31.jpeg" alt="Birthday Decoration" class="gallery-img-vertical"></div></div>
+
+                          <!---=========Baby Shower Images=================-->
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower1.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower2.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower3.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower4.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower5.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower6.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower7.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower8.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower9.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower10.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower11.jpeg" alt="BabyShower Decoration"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery__placeholder"><img src="images/BabyShower/Babyshower12.jpeg" alt="BabyShower Decoration"></div></div>
+
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery-img-vertical"><img src="images/BabyShower/Babyshower13.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery-img-vertical"><img src="images/BabyShower/Babyshower14.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery-img-vertical"><img src="images/BabyShower/Babyshower15.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="babyshower"><div class="gallery-img-vertical"><img src="images/BabyShower/Babyshower16.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+
+                       
+                        <!---============================ Haldi Ceremony Decoration =========================================-->
+                        <div class="gallery__item" data-category="haldi"><div class="gallery-img-vertical"><img src="images/HaldiDecoration/Haldi1.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="haldi"><div class="gallery-img-vertical"><img src="images/HaldiDecoration/Haldi2.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="haldi"><div class="gallery-img-vertical"><img src="images/HaldiDecoration/Haldi3.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="haldi"><div class="gallery-img-vertical"><img src="images/HaldiDecoration/Haldi4.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="haldi"><div class="gallery-img-vertical"><img src="images/HaldiDecoration/Haldi5.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="haldi"><div class="gallery-img-vertical"><img src="images/HaldiDecoration/Haldi6.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="haldi"><div class="gallery-img-vertical"><img src="images/HaldiDecoration/Haldi7.jpeg" alt="Haldi Decoration" class="gallery-img-vertical"></div></div>
+                       
+                        <!---============================ Entry Decoration =========================================-->
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/OpeningCeremony/Opening1.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/OpeningCeremony/Opening2.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/OpeningCeremony/Opening3.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/OpeningCeremony/Opening4.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/OpeningCeremony/Opening5.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/OpeningCeremony/Opening6.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/OpeningCeremony/Opening7.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/OpeningCeremony/Opening8.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry1.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry2.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry3.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry4.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry5.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry6.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry7.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry8.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry9.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery__placeholder"><img src="images/EntryDecoration/Entry10.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/OpeningCeremony/Opening10.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/OpeningCeremony/Opening11.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/OpeningCeremony/Opening12.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/OpeningCeremony/Opening13.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/OpeningCeremony/Opening14.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/OpeningCeremony/Opening15.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/OpeningCeremony/Opening16.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/OpeningCeremony/Opening17.jpeg" alt="OpeningCeremony Decoration" class="gallery-img-vertical"></div></div>
+                                     
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/EntryDecoration/Entry11.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/EntryDecoration/Entry12.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/EntryDecoration/Entry13.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/EntryDecoration/Entry14.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="others"><div class="gallery-img-vertical"><img src="images/EntryDecoration/Entry15.jpeg" alt="Entry Decoration" class="gallery-img-vertical"></div></div>
+
+                        <!--======= Ganapati Bappa DECORATION ==============-->
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati6.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"> </div> </div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati15.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"> </div> </div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati14.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati19.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati20.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati21.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati22.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati23.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati26.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati35.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati28.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati29.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati31.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati32.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati33.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati36.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati37.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati38.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati39.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati41.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati42.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati43.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati44.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati45.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati46.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical" style="margin-bottom:30px;"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati47.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati48.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati49.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical" style="margin-top:60px;"></div> </div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati50.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati51.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati52.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical" style="margin-top:60px;"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati53.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati54.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati55.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati58.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati60.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati61.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati7.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati9.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati10.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati17.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/Ganapati57.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/DurgaMata1.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/DurgaMata2.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/DurgaMata3.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="ganapati"><div class="gallery-img-vertical"><img src="images/GanapatiImage/DurgaMata5.jpeg" alt="Ganapati Bappa Decoration" class="gallery-img-vertical"></div></div>
+                    
+                    </div>
+                </div>
+            </section>
+        </div>
+
+ <!-- BLOG PAGE -->
+        <div class="page" id="blog-page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 data-translate="naiksound">Naik Sound </h1>
+                    <p data-translate="naiksounddesc">Expert insights, trends, and inspiration for your events and Dj Celebration</p>
+                </div>
+            </section>
+
+           <!-- Image & Video Filter Section -->
+        <section class="gallery">
+                <div class="container">
+                    <div class="gallery__filters">
+                        <button class="filter__btn active" data-filter="all" data-translate="btnallproject">All Projects</button>
+                        <button class="filter__btn" data-filter="image" data-translate="btnimg">Images</button>
+                        <button class="filter__btn" data-filter="video" data-translate="btnvdo">Videos</button>
+                    </div>
+                    <div class="gallery__grid">
+                    <!---========= Images=================-->
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound1.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound2.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound3.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound4.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound5.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound6.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound7 (2).jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound8 (2).jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound7.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound8.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound9.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound10.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound11.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound12.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound13.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound14.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound15.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound16.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound17.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound18.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound19.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound20.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound21.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+                        <div class="gallery__item" data-category="image"><div class="gallery-img-vertical"><img src="images/NaikSound/naiksound22.jpg" alt="Wedding Decoration" class="gallery-img-vertical"></div></div>
+
+                    </div>
+
+                <div class="video__grid">
+
+                        <!-- Video 1 -->
+                    <div class="gallery__item" data-category="video">
+                        <div class="video__item" data-category="video" style="flex: 1 1 300px; max-width: 400px;">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/VYACY7mhyaE?si=FT8XexsLrdpBu-nH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  
+                        <p style="text-align:center; margin-top:10px;" data-translate="">Sound Check 2024 | Naik Sound</p>
+                        </div>
+                    </div>
+                    <div class="gallery__item" data-category="video">
+                        <div class="video__item" data-category="video" style="flex: 1 1 300px; max-width: 400px;">
+                            <iframe width="560" height="315" src="https://www.youtube.com/embed/y-pqALRBlB4?si=HNahVbhH26xQmk8f" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <p style="text-align:center; margin-top:10px;" data-translate="">Naik Sound System 2025 | Grand DJ Sound Opening</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery__item" data-category="video">
+                        <div class="video__item" data-category="video" style="flex: 1 1 300px; max-width: 400px;">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/92h6uh0cVbk?si=xmkON9f7CxvXfadv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <p style="text-align:center; margin-top:10px;" data-translate="">Naik Sound Presents | COMPETITION SOUND SETUP</p>
+                        </div>
+                    </div>
+                </div>
+
+                </section>
+            </div>
+
+        <!-- CONTACT PAGE -->
+        <div class="page" id="contact-page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 data-translate="contactus">Contact Us</h1>
+                    <p data-translate="contactusdesc">Let's create your perfect celebration together</p>
+                </div>
+            </section>
+
+            <section class="contact">
+                <div class="container">
+                    <div class="contact__content">
+                        <div class="contact__info">
+                            <h2 data-translate="getintouch">Get in Touch</h2>
+                            <p data-translate="getintouchdesc">Ready to make your event unforgettable? Contact us today for a free consultation and
+                                personalized quote for your dream celebration.</p>
+
+                            <div class="contact__details">
+                                <div class="contact__item">
+                                    <div class="contact__icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div class="contact__text">
+                                        <h4 data-translate="phoneno">Phone</h4>
+                                        <p>+91 9902231299</p>
+                                    </div>
+                                </div>
+                                <div class="contact__item">
+                                    <div class="contact__icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="contact__text">
+                                        <h4 data-translate="emailadd">Email</h4>
+                                        <p>naikdecorators99@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="contact__item">
+                                    <div class="contact__icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="contact__text">
+                                        <h4 data-translate="officeadd">Office Address</h4>
+                                        <p data-translate="officeadddesc">#825 Shri Ganesh Galli Gayakanwadi, Nipani,<br>Belgavi, Karnataka 591237</p>
+                                    </div>
+                                </div>
+                                <div class="contact__item">
+                                    <div class="contact__icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="contact__text">
+                                        <h4 data-translate="businesshr">Business Hours</h4>
+                                        <p data-translate="businessdesc">Monday - Sunday: 9:00 AM - 8:00 PM</p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+<form class="contact__form" id="contact-form" method="POST" action="contact-mail.php">
+    <h3>Send us a Message</h3>
+    <div class="form__row">
+        <div class="form__group">
+            <input type="text" id="name" name="name" class="form__input" placeholder="Your Name *" required>
+        </div>
+        <div class="form__group">
+            <input type="email" id="email" name="email" class="form__input" placeholder="Your Email *" required>
+        </div>
+    </div>
+    <div class="form__row">
+        <div class="form__group">
+            <input type="tel" id="phone" name="phone" class="form__input" placeholder="Your Phone Number">
+        </div>
+        <div class="form__group">
+            <select id="service" name="service" class="form__input" required>
+                <option value="">Select Service *</option>
+                <option value="wedding">Wedding Decoration</option>
+                <option value="corporate">Corporate Events</option>
+                <option value="birthday">Birthday Parties</option>
+                <option value="anniversary">Anniversary Celebrations</option>
+                <option value="theme">Theme Parties</option>
+                <option value="stage">Stage Decoration</option>
+            </select>
+        </div>
+    </div>
+    <div class="form__group">
+        <textarea id="message" name="message" class="form__input" rows="5"
+            placeholder="Tell us about your event requirements and vision... *" required></textarea>
+    </div>
+
+<!-- CAPTCHA -->
+<div class="captcha-box">
+    <div class="captcha-heading">Answer the question to verify:</div>
+    <div class="captcha-content">
+        <label id="captcha-label"></label>
+        <input type="text" id="captcha" placeholder="Your Answer" required>
+    </div>
+    <small id="captcha-error">Incorrect answer. Please try again.</small>
+</div>
+
+    <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+</form>
+
+
+                    </div>
+
+                    <div class="map">
+    <div class="map__placeholder">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d949.7146785567938!2d74.352787980483!3d16.406748270282343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc0f3d6108d2d0f%3A0xe63fb54845a5b5a7!2sDJ%20vishal%20sounds%2C%20lights%20%26%20all%20types%20event%20decoration!5e1!3m2!1sen!2sin!4v1754993337746!5m2!1sen!2sin" 
+            width="100%" 
+            height="450" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+<!-- Floating Action Button -->
+<div class="fab-container">
+  <button class="fab-main" id="fabBtn">
+    <i class="fas fa-plus"></i>
+  </button>
+
+  <!-- Split Buttons -->
+  <div class="fab-options">
+    <a href="https://wa.me/916361862678" target="_blank" class="fab-option whatsapp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://www.instagram.com/naik_sound_official/" target="_blank" class="fab-option instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61579415100531&mibextid=rS40aB7S9Ucbxw6v" target="_blank" class="fab-option facebook">
+      <i class="fab fa-facebook"></i>
+    </a>
+     <a href="https://www.youtube.com/@NaikDecorators" target="_blank" class="fab-option youtube">
+      <i class="fab fa-youtube"></i>
+    </a>
+    <a href="tel:+919902231299" class="fab-option phone">
+      <i class="fas fa-phone"></i>
+    </a>
+  </div>
+</div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__main">
+                    <div class="footer__brand">
+                        <h3 data-translate="naikdecorators">Naik Decorators</h3>
+                        <p class="footer__description" data-translate="eventmanagement">& Events Management</p>
+                        <p class="footer__description" style="color: #fff;" data-translate="footerdesc">Creating unforgettable moments with
+                            exceptional event decoration
+                            and management services since 2020. Over 1000+ successful events and 500+ happy clients.</p>
+                        <div class="footer__social">
+                            <a href="https://www.facebook.com/profile.php?id=61579415100531&mibextid=rS40aB7S9Ucbxw6v" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/naik_sound_official/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<!--                        <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+ -->                        <a href="https://www.youtube.com/@NaikDecorators" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+<!--                        <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+ -->                        </div>
+                    </div>
+                    <div class="footer__links">
+                        <div class="footer__section">
+                            <h4 data-translate="footerservices">Services</h4>
+                            <ul>
+                                <li><a href="#" data-page="services" data-translate="footerwediingdeco">Wedding Decoration</a></li>
+                                <li><a href="#" data-page="services" data-translate="footercorporateve">Corporate Events</a></li>
+                                <li><a href="#" data-page="services" data-translate="footerbirthday">Birthday Parties</a></li>
+                                <li><a href="#" data-page="services" data-translate="footerannive">Anniversary Celebrations</a></li>
+                                <li><a href="#" data-page="services" data-translate="footerdj">Dj Celebrations</a></li>
+                                <li><a href="#" data-page="services" data-translate="footeralltype">All Type of Decorations</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__section">
+                            <h4 data-translate="footercompnay">Company</h4>
+                            <ul>
+                                <li><a href="#" data-page="home" data-translate="footerhome">Home</a></li>
+                                <li><a href="#" data-page="about" data-translate="footeraboutsus">About Us</a></li>
+                                <li><a href="#" data-page="services" data-translate="footerservices">Services</a></li>
+                                <li><a href="#" data-page="gallery" data-translate="footerportfolio">Portfolio</a></li>
+                                <li><a href="#" data-page="blog" data-translate="footernaoksound">Naik Sound</a></li>
+                                <li><a href="#" data-page="contact" data-translate="footercontact">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__section">
+                            <h4>Contact Info</h4>
+                            <ul class="footer__contact">
+                                <li><i class="fas fa-phone"></i><a href="tel:+919902231299">+91 9902231299</a> </li>
+                                <li><i class="fas fa-envelope"></i> <a href="mailto:naikdecorators99@gmail.com">  naikdecorators99@gmail.com </a></li>
+                               <li><i class="fas fa-map-marker-alt"></i><span data-translate="footeradd">#825 Shri Ganseh Galli Gayakanwadi, Nipani, Belgavi, Karnataka-591237</span></li>
+                                <li><i class="fas fa-clock"></i><span data-translate="footerhr">Monday-Saturday: 10AM-7PM</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer__bottom">
+                    <p data-translate="description">&copy; 2025 Naik Decorators & Events Management ✨ Styled with Decorations, Lights & Dj Celebrations ❤️
+</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/contact-form-handler.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const slides = document.querySelectorAll(".creators__single-image");
+    let currentIndex = 0;
+    const slideInterval = 3000; // 3 seconds
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === index);
+        });
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % slides.length;
+        showSlide(currentIndex);
+    }
+
+    showSlide(currentIndex); // Show first slide immediately
+    setInterval(nextSlide, slideInterval);
+});
+</script>
+<script>
+document.getElementById("fabBtn").addEventListener("click", function() {
+  document.querySelector(".fab-container").classList.toggle("open");
+});
+</script>
+</body>
+
+</html>
