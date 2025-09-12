@@ -1421,44 +1421,53 @@ document.getElementById("fabBtn").addEventListener("click", function() {
 <script>
   // ✅ Initialize EmailJS
   (function () {
-    emailjs.init("bD1jSEsg9FX7YMXsI"); // ⚠️ Replace with your EmailJS Public Key
+    emailjs.init("bD1jSEsg9FX7YMXsI"); // replace with your Public Key
   })();
 
-  // ✅ Generate simple math CAPTCHA
-  const num1 = Math.floor(Math.random() * 10) + 1;
-  const num2 = Math.floor(Math.random() * 10) + 1;
-  const answer = num1 + num2;
+  // ✅ Captcha elements
+  const captchaLabel = document.getElementById("captcha-label");
+  const captchaError = document.getElementById("captcha-error");
+  const captchaInput = document.getElementById("captcha");
+  let correctAnswer;
 
-  document.getElementById("captcha-label").textContent = `${num1} + ${num2} = ?`;
+  // ✅ Generate captcha function
+  function generateCaptcha() {
+    let num1 = Math.floor(Math.random() * 10) + 1;
+    let num2 = Math.floor(Math.random() * 10) + 1;
+    correctAnswer = num1 + num2;
+    captchaLabel.textContent = `${num1} + ${num2} = ?`;
+  }
+
+  // Call on page load
+  generateCaptcha();
 
   // ✅ Handle form submit
   document.getElementById("contact-form").addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const captchaInput = document.getElementById("captcha").value;
-    const captchaError = document.getElementById("captcha-error");
-
-    // Check CAPTCHA
-    if (parseInt(captchaInput) !== answer) {
+    if (parseInt(captchaInput.value) !== correctAnswer) {
       captchaError.style.display = "block";
       captchaError.style.color = "red";
+      captchaInput.value = "";
+      generateCaptcha(); // regenerate captcha if wrong
       return;
     } else {
       captchaError.style.display = "none";
     }
 
-    // Send email using EmailJS
+    // ✅ Send email with EmailJS
     emailjs.sendForm("service_dzm5my4", "template_x032t0g", this)
       .then(() => {
         alert("✅ Message sent successfully!");
         this.reset();
-        location.reload(); // reload to regenerate captcha
+        generateCaptcha(); // new captcha after success
       })
       .catch((error) => {
         alert("❌ Failed to send: " + JSON.stringify(error));
       });
   });
 </script>
+
 
 </body>
 

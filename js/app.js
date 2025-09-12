@@ -1,4 +1,4 @@
-// Naik Decorators - Multi-page Website JavaScript
+/* // Naik Decorators - Multi-page Website JavaScript
     const captchaLabel = document.getElementById("captcha-label");
     const captchaError = document.getElementById("captcha-error");
     const captchaInput = document.getElementById("captcha");
@@ -22,7 +22,7 @@
         } else {
             captchaError.style.display = "none";
         }
-    });
+    }); */
 
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all functionality
