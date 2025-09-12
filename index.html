@@ -4,7 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naik Decorators & Events Management</title>
+    <title>Naik Decorators & Events – Wedding & Event Decoration Services</title>
+<meta name="description" content="Naik Decorators & Events provides professional decoration and event management for weddings, birthdays, corporate events,All type of Decorations, and special occasions acrorss Nipani and beyond. Contact us at +91-9902231299.">
+<meta name="keywords" content="Naik Decorators, Event Management, Wedding Decoration, Birthday Parties, DJ Sound, Corporate Events,All Type of Decorations">
+<meta name="author" content="Naik Decorators & Events">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://naikdecorators.in/">
+
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://naikdecorators.in/">
+  <meta property="og:title" content="Naik Decorators & Event Management">
+  <meta property="og:description" content="Decorators & Event Managements | DJ Sound | Stage Setup | Event Management across Nipani & Beyond.">
+  <meta property="og:image" content="https://naikdecorators.in/images/naikdecoratorslogo.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://naikdecorators.in/">
+  <meta name="twitter:title" content="Naik Decorators & Event Management">
+  <meta name="twitter:description" content="Wedding & Event Decorators | DJ Sound | Stage Setup | Event Management in Belgaum & Nipani.">
+  <meta name="twitter:image" content="https://naikdecorators.in/images/naikdecoratorslogo.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://naikdecorators.in/images/naikdecoratorslogo.png">
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="contact-form.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
@@ -14,10 +38,10 @@
     <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
     <!-- Favicons for multiple devices -->
-<link rel="icon" type="image/png" sizes="32x32" href="images/NAIK1.png">
-<link rel="icon" type="image/png" sizes="16x16" href="images/NAIK1.png">
-<link rel="apple-touch-icon" sizes="180x180" href="images/NAIK1.png">
-<link rel="manifest" href="site.webmanifest">
+        <link rel="icon" type="image/png" sizes="32x32" href="images/naikdecoratorslogo.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="images/naikdecoratorslogo.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="images/naikdecoratorslogo.png">
+        <link rel="manifest" href="site.webmanifest">
 
     <script src="https://cdn.emailjs.com/sdk/latest/email.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
@@ -603,6 +627,7 @@
             </section>
         </div>
 
+    
         <!-- SERVICES PAGE -->
         <div class="page" id="services-page">
             <section class="page-hero">
@@ -1145,8 +1170,8 @@
 
                     <div class="gallery__item" data-category="video">
                         <div class="video__item" data-category="video" style="flex: 1 1 300px; max-width: 400px;">
-<iframe width="560" height="315" src="https://www.youtube.com/embed/92h6uh0cVbk?si=xmkON9f7CxvXfadv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <p style="text-align:center; margin-top:10px;" data-translate="">Naik Sound Presents | COMPETITION SOUND SETUP</p>
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/92h6uh0cVbk?si=xmkON9f7CxvXfadv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <p style="text-align:center; margin-top:10px;" data-translate="">Naik Sound Presents | COMPETITION SOUND SETUP</p>
                         </div>
                     </div>
                 </div>
@@ -1392,6 +1417,49 @@ document.getElementById("fabBtn").addEventListener("click", function() {
   document.querySelector(".fab-container").classList.toggle("open");
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // ✅ Initialize EmailJS
+  (function () {
+    emailjs.init("bD1jSEsg9FX7YMXsI"); // ⚠️ Replace with your EmailJS Public Key
+  })();
+
+  // ✅ Generate simple math CAPTCHA
+  const num1 = Math.floor(Math.random() * 10) + 1;
+  const num2 = Math.floor(Math.random() * 10) + 1;
+  const answer = num1 + num2;
+
+  document.getElementById("captcha-label").textContent = `${num1} + ${num2} = ?`;
+
+  // ✅ Handle form submit
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const captchaInput = document.getElementById("captcha").value;
+    const captchaError = document.getElementById("captcha-error");
+
+    // Check CAPTCHA
+    if (parseInt(captchaInput) !== answer) {
+      captchaError.style.display = "block";
+      captchaError.style.color = "red";
+      return;
+    } else {
+      captchaError.style.display = "none";
+    }
+
+    // Send email using EmailJS
+    emailjs.sendForm("service_dzm5my4", "template_x032t0g", this)
+      .then(() => {
+        alert("✅ Message sent successfully!");
+        this.reset();
+        location.reload(); // reload to regenerate captcha
+      })
+      .catch((error) => {
+        alert("❌ Failed to send: " + JSON.stringify(error));
+      });
+  });
+</script>
+
 </body>
 
 </html>
