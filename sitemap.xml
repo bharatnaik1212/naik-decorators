@@ -2,26 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://naikdecorators.in/</loc>
+    <lastmod>2025-09-22</lastmod>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://naikdecorators.in/#about</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://naikdecorators.in/#services</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://naikdecorators.in/#gallery</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://naikdecorators.in/#naik-sound</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://naikdecorators.in/#contact</loc>
-    <priority>0.8</priority>
   </url>
 </urlset>
